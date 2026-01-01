@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yes or No?</title>
+  <style>
+    body{
+      background-color: #CFE7FF;
+    }
+    .box{
+      text-align: center;
+      height: 500px;
+      width: 500px;
+      padding: 10px;
+      margin: auto;
+      border: 2px solid black;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #Yes{
+      position: absolute;
+      top: 90px;
+      left: 150px;
+      padding: 12px 25px;
+      background: #5291E1;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 1010;
+    }
+
+    #No{
+      position: absolute;
+      top: 90px;
+      left: 300px;
+      padding: 12px 25px;
+      background: #5291E1;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 1000;
+    }
+
+    #cat{
+      position: absolute;
+      left: 0px;
+      top: 90px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #popup1{
+      display: none;
+      position: absolute;
+      top: 150px;
+      left: 110px;
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    #popup2{
+      display: none;
+      position: relative;
+      top: 10px;
+      width: 300px;
+      padding: 12px 25px;
+      background: #5291E1;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      z-index: 1010;
+      margin: 10px auto;
+    }
+
+    #vid{
+      display: none;
+      position: relative;
+      top: 10px;
+      width: 300px;
+      padding: 10px;
+      border-radius: 15px;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+  <h1>  Do you want to hangout?</h1>
+    <button id="Yes">YES</button>
+    <button id="No">NO</button>
+    <img id="cat" src="cat.avif">
+    <video id="popup1" src="RR.mp4" controls loop></video>
+  </div>
+  <div class="Music">
+    <button id="popup2">CLICK ME!</button>
+    <video id="vid" src="happycat.mp4" controls loop></video>
+  </div>
+
+<script>
+const box = document.querySelector(".box");
+const btn = document.getElementById("No");
+
+btn.addEventListener("mouseover", function () {
+
+  const maxX = box.clientWidth - btn.offsetWidth;
+  const maxY = box.clientHeight - btn.offsetHeight;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  btn.style.left = randomX + "px";
+  btn.style.top = randomY + "px";
+});
+
+const yesBtn = document.getElementById("Yes");
+const popup = document.getElementById("popup1");
+const popup2 = document.getElementById("popup2");
+const vid = document.getElementById("vid");
+
+yesBtn.addEventListener("click", function() {
+  popup.style.display = "block";
+  alert("YEYYYY!");
+  popup.style.display = "none";
+  popup.style.display = "block";
+  popup.play();
+  popup2.style.display = "block";
+});
+
+popup.addEventListener("click", function() {
+  popup.style.display = "none";
+});
+
+yesBtn.addEventListener("click", function(){
+  popup2.style.display = "block";
+});
+
+popup2.addEventListener("click", function(){
+  vid.style.display = "block";
+  vid.play();
+});
+
+vid.addEventListener("click", function() {
+  vid.style.display = "none";
+});
+</script>
+</body>
+</html>
